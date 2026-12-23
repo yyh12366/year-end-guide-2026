@@ -49,8 +49,9 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--paper); }
+    html { scroll-behavior: smooth; background: var(--paper); overflow-x: clip; }
     body {
+      overflow-x: clip;
       font-family: var(--font-sans);
       background:
         radial-gradient(1200px 520px at 88% -8%, rgba(196, 59, 41, 0.07), transparent 62%),
@@ -169,6 +170,8 @@
       align-items: center;
       gap: 8px;
       overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
       scrollbar-width: none;
       -ms-overflow-style: none;
       padding-bottom: 2px;
@@ -334,6 +337,7 @@
       display: flex;
       flex-direction: column;
       flex: 1;
+      min-width: 0;
       gap: 10px;
     }
     .card-badges {
@@ -1021,7 +1025,9 @@
       .wrap { padding: 0 15px; }
       .hero { padding: 26px 0 20px; }
       .controls { padding: 10px 0; gap: 10px; }
-      .search-box { flex: 1 1 100%; min-width: 0; }
+      .tabs { width: 100%; }
+      .search-box { flex: 1 1 100%; min-width: 0; width: 100%; }
+      .modal-topbar-actions .icon-btn:not(.close-btn) { padding: 0 9px; font-size: 12px; }
       .grid {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -1285,7 +1291,6 @@
         <article class="card" tabindex="0" role="button" data-id="${g.id}" style="--theme-base:${g.base}" aria-label="打开 ${esc(g.title)} 详情">
           <div class="card-cover">
             <img src="${g.images[0]}" alt="${esc(g.title)} 封面图卡" loading="lazy" width="1080" height="1440" />
-            <span class="card-count">4 张高清图</span>
           </div>
           <div class="card-body">
             <div class="card-badges">
